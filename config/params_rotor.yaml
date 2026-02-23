@@ -1,0 +1,30 @@
+/**/quad_motor_direct:
+  ros__parameters:
+
+# Core
+    rate_hz: 100.0
+    mode: "thrust"                 # "thrust" or "normalized"
+    signal_type: "sine"            # constant | ramp | sine | step
+    tmax_rotor: 12.45              # N (only for thrust mode)
+    ramp_time: 1.0                 # soft-start multiplier (seconds)
+    max_normalized_output: 0.6    # clamp (0..1)
+
+    # Constant mode (mode units)
+    T: [4.0, 4.0, 4.0, 4.0]
+    u: [0.2, 0.2, 0.2, 0.2]
+
+    # Ramp mode (mode units)
+    ramp_start: [0.0, 0.0, 0.0, 0.0]
+    ramp_end: [4.0, 4.0, 4.0, 4.0]
+    ramp_duration: 3.0
+
+    # Sine mode (mode units)
+    sine_bias: [4.0, 4.0, 4.0, 4.0]
+    sine_amplitude: [2.0, 2.0, 2.0, 2.0]
+    sine_frequency_hz: [1.0, 1.0, 1.0, 1.0]
+    sine_phase_deg: [0.0, 0.0, 0.0, 0.0]
+
+    # Step mode (mode units)
+    step_low: [2.0, 2.0, 2.0, 2.0]
+    step_high: [4.0, 4.0, 4.0, 4.0]
+    step_time: 1.5
